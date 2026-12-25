@@ -12,7 +12,11 @@ if [[ -z ${XCODE_APP:-} ]]; then
     done
 fi
 
-XCODE_APP=${XCODE_APP:-/Applications/Xcode-27.0.0-beta.5.app}
+if [[ ! -d "${XCODE_APP:-}" ]]; then
+    print -u2 "Xcode 27 not found in /Applications; set XCODE_APP=/path/to/Xcode.app"
+    exit 1
+fi
+
 DEVELOPER_DIR="$XCODE_APP/Contents/Developer"
 FRAMEWORKS="$XCODE_APP/Contents/SharedFrameworks"
 BUILD_DIR="$ROOT/.build"
@@ -21,16 +25,11 @@ APP="$BUILD_DIR/DeviceCanvas.app"
 CONTENTS="$APP/Contents"
 PROTOCOL_TESTS="$BUILD_DIR/SesoriIntegrationTests"
 WEBRTC_TESTS="$BUILD_DIR/AndroidWebRTCStreamTests"
-WEBRTC_VERSION=151.0.0
-WEBRTC_URL="https://github.com/stasel/WebRTC/releases/download/$WEBRTC_VERSION/WebRTC-M151.xcframework.zip"
-WEBRTC_SHA256=64a218fad3d84a0d783321aa9a1eec58ca266ac7879123f86b0b44b703b7d8dc
+WEBRTC_VERSION=159.0.0
+WEBRTC_URL="https://github.com/stasel/WebRTC/releases/download/$WEBRTC_VERSION/WebRTC-M159.xcframework.zip"
+WEBRTC_SHA256=34c3be7fbb40818e1f56215d58998811771692c8324d4583a1237ecc6fbaffa7
 DEPENDENCIES_DIR="$BUILD_DIR/dependencies"
-WEBRTC_ARCHIVE="$DEPENDENCIES_DIR/WebRTC-M151.xcframework.zip"
-
-if [[ ! -d "$XCODE_APP" ]]; then
-    print -u2 "Xcode not found: $XCODE_APP"
-    exit 1
-fi
+WEBRTC_ARCHIVE="$DEPENDENCIES_DIR/WebRTC-M159.xcframework.zip"
 
 SDK=$(DEVELOPER_DIR="$DEVELOPER_DIR" xcrun --sdk macosx --show-sdk-path)
 

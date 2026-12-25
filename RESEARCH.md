@@ -103,7 +103,9 @@ core, peaked at 35.6%, and held 56.6-58.1 MiB RSS. That re-encode wrote to
 `/dev/null`; it was not one live scrcpy source feeding both local display and
 WebRTC, so it is a coexistence baseline rather than an integrated-path result.
 
-The Device Canvas WebRTC candidate is `stasel/WebRTC 151.0.0`. Its universal
+The Device Canvas WebRTC candidate was `stasel/WebRTC 151.0.0`; the build moved
+to 159.0.0 in December 2026, after upstream removed 151. The measurements here
+are from 151.0.0. Its universal
 macOS slice compiled and ran on the release host, its archive includes iOS device
 and simulator slices, it carries the upstream WebRTC BSD-3 license, and it has a
 27.1 MiB universal macOS binary. The Flutter peer candidate is
