@@ -7,7 +7,7 @@ screens in one window. It supports booted iOS simulators using Xcode
 27's private `DeviceKit.framework` and running Android Studio emulators using
 the Android SDK's `adb`. It does not modify Xcode, Device Hub, or Android Studio.
 
-Build with Xcode 27 installed in `/Applications`:
+Build with any Xcode 27 in `/Applications`:
 
 ```sh
 zsh build.sh
@@ -22,10 +22,12 @@ Xcode 27.0 (`27A266a`) has been checked with iOS 27.0 on iPhone 18 Pro,
 iPhone 17, and iPhone 17 Pro Max. See [release validation](RESEARCH.md#xcode-270-release-validation)
 for the checks and the simulator-sizing fix.
 
-The build downloads the pinned stasel/WebRTC 151.0.0 XCFramework into the
+The build downloads the pinned stasel/WebRTC 159.0.0 XCFramework into the
 ignored `.build/dependencies` directory and verifies its SHA-256 digest before
 linking. Set `WEBRTC_XCFRAMEWORK_PATH=/path/to/WebRTC.xcframework` to use an
-already verified local copy.
+already verified local copy. Upstream removes old releases: if the download
+returns 404, move `WEBRTC_VERSION`, the archive name and `WEBRTC_SHA256` in
+`build.sh` to a release that still exists, and update `THIRD_PARTY_NOTICES.md`.
 
 Android support looks for `adb` under `ANDROID_SDK_ROOT`, `ANDROID_HOME`, or
 Android Studio's default `~/Library/Android/sdk` location. Only running emulator

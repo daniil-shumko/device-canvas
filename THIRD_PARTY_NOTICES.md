@@ -2,9 +2,9 @@
 
 ## WebRTC
 
-Device Canvas uses the WebRTC framework distributed by stasel/WebRTC 151.0.0.
+Device Canvas uses the WebRTC framework distributed by stasel/WebRTC 159.0.0.
 The pinned release archive is verified with SHA-256 digest
-`64a218fad3d84a0d783321aa9a1eec58ca266ac7879123f86b0b44b703b7d8dc`.
+`34c3be7fbb40818e1f56215d58998811771692c8324d4583a1237ecc6fbaffa7`.
 
 Copyright (c) 2011, The WebRTC project authors. All rights reserved.
 
